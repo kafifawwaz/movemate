@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+BASE
+============================================================ */
+@layer base {
+html {
+-webkit-tap-highlight-color: transparent;
+scroll-behavior: smooth;
+}
+
+body {
+@apply bg-canvas font-sans text-slate-900 antialiased;
+}
+
+/* Hilangkan tombol "x" bawaan browser pada input type=search (sudah ada tombol hapus sendiri) */
+input[type='search']::-webkit-search-cancel-button {
+-webkit-appearance: none;
+appearance: none;
+}
+}
+
+/* ============================================================
+KEYFRAMES
+============================================================ */
+@keyframes fadeIn {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}
+
+@keyframes slideUp {
+from {
+opacity: 0;
+transform: translateY(16px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes popIn {
+0% {
+opacity: 0;
+transform: scale(0.92);
+}
+60% {
+opacity: 1;
+transform: scale(1.02);
+}
+100% {
+opacity: 1;
+transform: scale(1);
+}
+}
+
+/* Kilatan singkat untuk indikator perubahan nilai (mis. saldo).
+Warna akhir sengaja tidak ditulis agar kembali ke warna asli elemen. */
+@keyframes highlightPulse {
+0% {
+background-color: #fef3c7;
+box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+transform: scale(1);
+}
+40% {
+transform: scale(1.06);
+}
+100% {
+box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+transform: scale(1);
+}
+}
+
+/* ============================================================
+COMPONENTS
+============================================================ */
+@layer components {
+/* ---------- Tombol utama ---------- */
+.btn-primary {
+@apply inline-flex touch-manipulation select-none items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm;
+@apply transition-all duration-200;
+@apply active:scale-[0.97] active:bg-primary-800 active:shadow-none;
+@apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2;
+@apply disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none disabled:active:scale-100;
+}
+
+/* ---------- Tombol sekunder ---------- */
+.btn-secondary {
+@apply inline-flex touch-manipulation select-none items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700;
+@apply transition-all duration-200;
+@apply active:scale-[0.97] active:bg-slate-100;
+@apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2;
+@apply disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400 disabled:active:scale-100;
+}
+
+/* ---------- Kartu interaktif ---------- */
+.card-interactive {
+@apply touch-manipulation transition-all duration-200;
+@apply active:scale-[0.99];
+@apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2;
+}
+
+/* Efek hover hanya di perangkat yang benar-benar punya hover (mouse/trackpad).
+    Di layar sentuh, hover "menempel" setelah tap sehingga terasa janggal. */
+@media (hover: hover) and (pointer: fine) {
+.btn-primary:hover:not(:disabled) {
+    @apply -translate-y-0.5 bg-primary-700 shadow-md;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    @apply -translate-y-0.5 border-slate-400 bg-slate-50 shadow-sm;
+}
+
+.card-interactive:hover {
+    @apply -translate-y-1 shadow-lg;
+}
+}
+}
+
+/* ============================================================
+UTILITIES (pemasang animasi)
+============================================================ */
+@layer utilities {
+.animate-fadeIn {
+animation: fadeIn 0.25s ease-out;
+}
+
+.animate-slideUp {
+animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-popIn {
+animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-highlightPulse {
+animation: highlightPulse 0.9s ease-out;
+}
+}
+
+/* ============================================================
+AKSESIBILITAS: hormati preferensi "kurangi gerakan"
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+scroll-behavior: auto !important;
+}
+}
